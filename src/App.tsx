@@ -1,10 +1,15 @@
-import "./App.css";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HomePage } from './pages/HomePage';
+import { EditorPage } from './pages/EditorPage';
 
 function App() {
   return (
-    <>
-      <h1 className="text-red-800">Hello world</h1>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/editor/:id" element={<EditorPage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
