@@ -1,20 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import { storage, formatDate } from '../utils';
-import { Button } from '../components/Button';
+import { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { storage, formatDate } from "../utils";
+import { Button } from "../components/Button";
 
 export const EditorPage = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [title, setTitle] = useState('');
-  const [content, setContent] = useState('');
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
   const [lastSaved, setLastSaved] = useState<number>(Date.now());
-  const [isBold, setIsBold] = useState(false);
-  const [isItalic, setIsItalic] = useState(false);
+  const [isBold] = useState(false);
+  const [isItalic] = useState(false);
 
   useEffect(() => {
     const notes = storage.getNotes();
-    const note = notes.find(n => n.id === id);
+    const note = notes.find((n) => n.id === id);
     if (note) {
       setTitle(note.title);
       setContent(note.content);
@@ -24,10 +24,10 @@ export const EditorPage = () => {
 
   useEffect(() => {
     if (!id) return;
-    
+
     const timer = setTimeout(() => {
       const notes = storage.getNotes();
-      const index = notes.findIndex(n => n.id === id);
+      const index = notes.findIndex((n) => n.id === id);
       if (index !== -1) {
         notes[index] = {
           ...notes[index],
@@ -43,8 +43,8 @@ export const EditorPage = () => {
     return () => clearTimeout(timer);
   }, [title, content, id]);
 
-  const applyFormat = (format: 'bold' | 'italic') => {
-    const textarea = document.querySelector('textarea');
+  const applyFormat = (format: "bold" | "italic") => {
+    const textarea = document.querySelector("textarea");
     if (!textarea) return;
 
     const start = textarea.selectionStart;
@@ -54,13 +54,14 @@ export const EditorPage = () => {
     if (!selectedText) return;
 
     let formattedText = selectedText;
-    if (format === 'bold') {
+    if (format === "bold") {
       formattedText = `**${selectedText}**`;
-    } else if (format === 'italic') {
+    } else if (format === "italic") {
       formattedText = `*${selectedText}*`;
     }
 
-    const newContent = content.substring(0, start) + formattedText + content.substring(end);
+    const newContent =
+      content.substring(0, start) + formattedText + content.substring(end);
     setContent(newContent);
   };
 
@@ -68,13 +69,13 @@ export const EditorPage = () => {
     <div className="min-h-screen bg-white flex flex-col">
       <header className="border-b border-gray-200 px-6 py-4">
         <div className="flex items-center gap-4">
-          <Button variant="secondary" onClick={() => navigate('/')}>
+          <Button variant="secondary" onClick={() => navigate("/")}>
             ← Back
           </Button>
           <input
             type="text"
             value={title}
-            onChange={e => setTitle(e.target.value)}
+            onChange={(e) => setTitle(e.target.value)}
             placeholder="Untitled"
             className="flex-1 text-xl font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 rounded px-2 py-1"
           />
@@ -83,14 +84,18 @@ export const EditorPage = () => {
 
       <div className="border-b border-gray-200 px-6 py-2 flex items-center gap-2">
         <button
-          onClick={() => applyFormat('bold')}
-          className={`px-3 py-1 rounded font-bold hover:bg-gray-100 ${isBold ? 'bg-blue-100' : ''}`}
+          onClick={() => applyFormat("bold")}
+          className={`px-3 py-1 rounded font-bold hover:bg-gray-100 ${
+            isBold ? "bg-blue-100" : ""
+          }`}
         >
           B
         </button>
         <button
-          onClick={() => applyFormat('italic')}
-          className={`px-3 py-1 rounded italic hover:bg-gray-100 ${isItalic ? 'bg-blue-100' : ''}`}
+          onClick={() => applyFormat("italic")}
+          className={`px-3 py-1 rounded italic hover:bg-gray-100 ${
+            isItalic ? "bg-blue-100" : ""
+          }`}
         >
           I
         </button>
@@ -102,7 +107,7 @@ export const EditorPage = () => {
       <div className="flex-1 p-6">
         <textarea
           value={content}
-          onChange={e => setContent(e.target.value)}
+          onChange={(e) => setContent(e.target.value)}
           placeholder="Start typing..."
           className="w-full h-full max-w-4xl mx-auto focus:outline-none resize-none text-base leading-relaxed"
         />

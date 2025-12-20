@@ -1,17 +1,17 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { nanoid } from 'nanoid';
-import { Note } from '../types';
-import { storage } from '../utils';
-import { NoteCard } from '../components/NoteCard';
-import { Modal } from '../components/Modal';
-import { Button } from '../components/Button';
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { nanoid } from "nanoid";
+import { Note } from "../types";
+import { storage } from "../utils";
+import { NoteCard } from "../components/NoteCard";
+import { Modal } from "../components/Modal";
+import { Button } from "../components/Button";
 
 export const HomePage = () => {
   const navigate = useNavigate();
   const [notes, setNotes] = useState<Note[]>([]);
   const [showModal, setShowModal] = useState(false);
-  const [newTitle, setNewTitle] = useState('');
+  const [newTitle, setNewTitle] = useState("");
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -20,8 +20,9 @@ export const HomePage = () => {
       const initialNotes: Note[] = [
         {
           id: nanoid(),
-          title: 'Welcome to Notes App',
-          content: 'This is a simple collaborative notes application. Create, edit, and delete notes easily.',
+          title: "Welcome to Notes App",
+          content:
+            "This is a simple collaborative notes application. Create, edit, and delete notes easily.",
           createdAt: Date.now(),
           updatedAt: Date.now(),
         },
@@ -39,7 +40,7 @@ export const HomePage = () => {
     const newNote: Note = {
       id: nanoid(),
       title: newTitle,
-      content: '',
+      content: "",
       createdAt: Date.now(),
       updatedAt: Date.now(),
     };
@@ -47,13 +48,13 @@ export const HomePage = () => {
     const updated = [newNote, ...notes];
     setNotes(updated);
     storage.saveNotes(updated);
-    setNewTitle('');
+    setNewTitle("");
     setShowModal(false);
     navigate(`/editor/${newNote.id}`);
   };
 
   const deleteNote = (id: string) => {
-    const updated = notes.filter(n => n.id !== id);
+    const updated = notes.filter((n) => n.id !== id);
     setNotes(updated);
     storage.saveNotes(updated);
     setDeleteId(null);
@@ -73,12 +74,14 @@ export const HomePage = () => {
           <div className="text-center py-20">
             <div className="text-6xl mb-4">📝</div>
             <h2 className="text-xl font-semibold mb-2">No notes yet</h2>
-            <p className="text-gray-500 mb-6">Create your first note to get started</p>
+            <p className="text-gray-500 mb-6">
+              Create your first note to get started
+            </p>
             <Button onClick={() => setShowModal(true)}>+ Create Note</Button>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {notes.map(note => (
+            {notes.map((note) => (
               <NoteCard
                 key={note.id}
                 note={note}
@@ -90,13 +93,17 @@ export const HomePage = () => {
         )}
       </main>
 
-      <Modal isOpen={showModal} onClose={() => setShowModal(false)} title="Create Note">
+      <Modal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        title="Create Note"
+      >
         <input
           type="text"
           placeholder="Note title"
           value={newTitle}
-          onChange={e => setNewTitle(e.target.value)}
-          onKeyDown={e => e.key === 'Enter' && createNote()}
+          onChange={(e) => setNewTitle(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && createNote()}
           className="w-full border border-gray-300 rounded-lg px-4 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
           autoFocus
         />
@@ -120,7 +127,10 @@ export const HomePage = () => {
           <Button variant="secondary" onClick={() => setDeleteId(null)}>
             Cancel
           </Button>
-          <Button variant="danger" onClick={() => deleteId && deleteNote(deleteId)}>
+          <Button
+            variant="danger"
+            onClick={() => deleteId && deleteNote(deleteId)}
+          >
             Delete
           </Button>
         </div>
